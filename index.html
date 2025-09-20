@@ -1,6 +1,36 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+        
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17586374506"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    
+      gtag('config', 'AW-17586374506');
+    </script>
+    
+    <!-- Event snippet for Contato conversion page
+    In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
+    <script>
+    function gtag_report_conversion(url) {
+      var callback = function () {
+        if (typeof(url) != 'undefined') {
+          window.location = url;
+        }
+      };
+      gtag('event', 'conversion', {
+          'send_to': 'AW-17586374506/m-ZGCO-ixZ4bEOqO68FB',
+          'event_callback': callback
+      });
+      return false;
+    }
+    </script>
+
+
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Acesso ao Curso</title>
@@ -124,13 +154,15 @@
 </head>
 <body>
 
-    <iframe id="background-iframe" src="https://chatgptnodireito.com"></iframe>
+    <iframe id="background-iframe" src="https://chatgptnodireito.com/#"></iframe>
 
     <div id="cookie-modal">
         <h3>Aviso de Navegação</h3>
         <p>Este site usa tecnologia para otimizar a sua experiência e garantir o acesso à oferta. Ao continuar, você concorda com nossos termos.</p>
         <div class="button-container">
-            <a href="" id="cta-button">
+            <a  href="https://go.hotmart.com/G101994243C" id="cta-button"
+                onclick="return gtag_report_conversion('https://api.whatsapp.com/send?phone=5521971098652&text=Ola%2C%20quero%20Antecipar%20minhas%20parcelas.')"
+            >
                 Aceitar e Continuar
             </a>
         </div>
@@ -168,7 +200,7 @@
 
                 // Espera a animação de saída terminar (300ms) e então redireciona
                 setTimeout(function() {
-                    window.location.href = affiliateLink;
+                    window.top.location.href = affiliateLink;
                 }, 300);
             });
         });
