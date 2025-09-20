@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso ao Curso</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Base e Iframe */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        #background-iframe {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            z-index: 1;
+        }
+
+        /* O novo "Modal" de Cookies */
+        #cookie-modal {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            max-width: 400px;
+            background-color: #1E293B; /* Azul acinzentado escuro */
+            color: #E2E8F0; /* Cinza bem claro */
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            z-index: 1000;
+            border: 1px solid #334155;
+            
+            /* Animação de entrada */
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideUp 0.5s ease-out forwards;
+            animation-delay: 0.5s; /* Entra um pouco depois da página carregar */
+        }
+
+        /* Animação de saída */
+        #cookie-modal.hidden {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        #cookie-modal h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.1rem;
+            color: #FFF;
+        }
+
+        #cookie-modal p {
+            margin: 0 0 20px 0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        #cookie-modal .button-container {
+            text-align: right;
+        }
+
+        #cookie-modal a {
+            display: inline-block;
+            background-color: #38BDF8; /* Azul claro vibrante */
+            color: #0F172A;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        #cookie-modal a:hover {
+            background-color: #7DD3FC;
+            transform: scale(1.05);
+        }
+
+        /* Design responsivo para telemóveis */
+        @media (max-width: 768px) {
+            #cookie-modal {
+                left: 10px;
+                right: 10px;
+                bottom: 10px;
+                max-width: none;
+                padding: 20px;
+            }
+
+            #cookie-modal .button-container {
+                text-align: center;
+            }
+
+            #cookie-modal a {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <iframe id="background-iframe" src="https://chatgptnodireito.com"></iframe>
+
+    <div id="cookie-modal">
+        <h3>Aviso de Navegação</h3>
+        <p>Este site usa tecnologia para otimizar a sua experiência e garantir o acesso à oferta. Ao continuar, você concorda com nossos termos.</p>
+        <div class="button-container">
+            <a href="" id="cta-button">
+                Aceitar e Continuar
+            </a>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctaButton = document.getElementById('cta-button');
+            const cookieModal = document.getElementById('cookie-modal');
+            
+            ctaButton.addEventListener('click', function(event) {
+                // Previne o redirecionamento imediato para dar tempo à animação
+                event.preventDefault(); 
+                
+                console.log('Botão de CTA (modal) clicado!');
+                
+                // Dispara os eventos de rastreamento
+                if (typeof fbq === 'function') {
+                    fbq('track', 'Lead');
+                    console.log('Evento de Lead do Meta Pixel disparado.');
+                }
+                
+                if (typeof gtag === 'function') {
+                    // SUBSTITUA pelo seu ID de conversão do Google Ads
+                    gtag('event', 'conversion', {'send_to': 'AW-SEU_ID/NOME_DA_SUA_CONVERSAO'});
+                    console.log('Evento de Conversão do Google Ads disparado.');
+                }
+
+                // Adiciona a classe para iniciar a animação de saída
+                cookieModal.classList.add('hidden');
+
+                // Pega o link de afiliado do botão
+                const affiliateLink = this.href;
+
+                // Espera a animação de saída terminar (300ms) e então redireciona
+                setTimeout(function() {
+                    window.location.href = affiliateLink;
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
